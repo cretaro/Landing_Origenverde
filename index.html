@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Origen Verde</title>
 <meta name="description" content="Origen Verde ayuda a los exportadores de café a cumplir el Reglamento (UE) 2023/1115 (EUDR): parcelas georreferenciadas, declaración de diligencia debida y trazabilidad por proveedor.">
+<link rel="canonical" href="https://origenverde.co/">
+<meta name="theme-color" content="#173F2E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Origen Verde">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://origenverde.co/">
+<meta property="og:title" content="Origen Verde · Cumplimiento EUDR para exportadores de café">
+<meta property="og:description" content="Parcelas georreferenciadas, declaración de diligencia debida y trazabilidad por proveedor para cumplir el Reglamento (UE) 2023/1115.">
+<meta property="og:image" content="https://origenverde.co/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Origen Verde: cumplimiento EUDR para exportadores de café, sobre una foto de montañas cafeteras">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Origen Verde · Cumplimiento EUDR para exportadores de café">
+<meta name="twitter:description" content="Parcelas georreferenciadas, declaración de diligencia debida y trazabilidad por proveedor para cumplir el Reglamento (UE) 2023/1115.">
+<meta name="twitter:image" content="https://origenverde.co/img/og-image.jpg">
+<meta name="twitter:image:alt" content="Origen Verde: cumplimiento EUDR para exportadores de café, sobre una foto de montañas cafeteras">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath d='M50 4C26.8 4 8 22.4 8 45.5C8 75 50 116 50 116C50 116 92 75 92 45.5C92 22.4 73.2 4 50 4Z' fill='%23173F2E'/%3E%3Cg transform='rotate(-30 50 46)'%3E%3Cellipse cx='50' cy='46' rx='19' ry='25' fill='%235BAA6A'/%3E%3Cpath d='M50 22.5C41 35 59 57 50 69.5' fill='none' stroke='%23173F2E' stroke-width='4.6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,8 +78,27 @@ section[id]{scroll-margin-top:84px}
 .top .actions{display:flex;align-items:center;gap:14px}
 .top .actions .login{font-size:15px;text-decoration:none;color:var(--forest);font-weight:500}
 .top .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media (max-width:860px){.top nav{display:none}.top .actions{margin-left:auto}}
-@media (max-width:420px){.top .actions .login{display:none}}
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-8px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--forest);cursor:pointer}
+.menu-btn:hover{background:rgba(23,63,46,.08)}
+.menu-btn .bars,.menu-btn .bars::before,.menu-btn .bars::after{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.menu-btn .bars{position:relative}
+.menu-btn .bars::before,.menu-btn .bars::after{content:"";position:absolute;left:0}
+.menu-btn .bars::before{top:-7px}
+.menu-btn .bars::after{top:7px}
+.menu-btn[aria-expanded="true"] .bars{background:transparent}
+.menu-btn[aria-expanded="true"] .bars::before{transform:translateY(7px) rotate(45deg);background:var(--forest)}
+.menu-btn[aria-expanded="true"] .bars::after{transform:translateY(-7px) rotate(-45deg);background:var(--forest)}
+.top nav .nav-login{display:none}
+@media (max-width:860px){
+  .top .actions{margin-left:auto}
+  .menu-btn{display:inline-flex}
+  .top nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px var(--gutter) 20px;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(19,32,26,.35);font-size:18px;max-height:calc(100vh - 68px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .top.open nav{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+  .top nav a{display:flex;align-items:center;min-height:52px;padding:0 4px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .top nav a:last-child{border-bottom:0}
+  .top nav .nav-login{display:flex;color:var(--green);font-weight:500}
+}
+@media (max-width:420px){.top .actions .login{display:none}.top .wrap{gap:12px}.top .btn{padding:0 14px}}
 
 /* Hero */
 .hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,88px)}
@@ -227,17 +264,21 @@ footer a{color:var(--cream)}
       <svg viewBox="0 0 100 120" role="img" aria-label="Símbolo de Origen Verde"><use href="#pin"/></svg>
       <span class="wm"><span>origen</span> <span>verde</span></span>
     </a>
-    <nav aria-label="Principal">
+    <nav id="menu-principal" aria-label="Principal">
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#solucion">Solución</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#planes">Planes</a>
       <a href="#preguntas">Preguntas</a>
+      <a class="nav-login" href="https://app.origenverde.co">Ingresar a la plataforma</a>
     </nav>
     <div class="actions">
       <a class="login" href="https://app.origenverde.co">Ingresar</a>
       <a class="btn btn-primary" href="#contacto">Solicitar demo</a>
     </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+      <span class="bars" aria-hidden="true"></span>
+    </button>
   </div>
 </header>
 
@@ -556,6 +597,29 @@ footer a{color:var(--cream)}
 </footer>
 
 <script>
+(function(){
+  var top=document.querySelector('.top'), btn=top.querySelector('.menu-btn'), nav=document.getElementById('menu-principal');
+  var mq=window.matchMedia('(max-width:860px)');
+  function setOpen(open, focusBtn){
+    top.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    if(open){ var first=nav.querySelector('a'); if(first) first.focus(); }
+    else if(focusBtn){ btn.focus(); }
+  }
+  btn.addEventListener('click', function(){ setOpen(btn.getAttribute('aria-expanded')!=='true'); });
+  nav.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && top.classList.contains('open')) setOpen(false, true);
+  });
+  document.addEventListener('click', function(e){
+    if(top.classList.contains('open') && !top.contains(e.target)) setOpen(false);
+  });
+  top.addEventListener('focusout', function(e){
+    if(top.classList.contains('open') && e.relatedTarget && !top.contains(e.relatedTarget)) setOpen(false);
+  });
+  mq.addEventListener('change', function(e){ if(!e.matches) setOpen(false); });
+})();
 (function(){
   var bm=document.getElementById('bt-m'), ba=document.getElementById('bt-a');
   function setMode(anual){
