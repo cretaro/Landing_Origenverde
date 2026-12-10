@@ -3,9 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Origen Verde</title>
-<meta name="description" content="Origen Verde ayuda a los exportadores de café a cumplir el Reglamento (UE) 2023/1115 (EUDR): parcelas georreferenciadas, declaración de diligencia debida y trazabilidad por proveedor.">
+<title>Origen Verde · Cumplimiento EUDR para exportadores de café</title>
+<meta name="description" content="Software EUDR para exportadores de café: parcelas georreferenciadas, declaración de diligencia debida y trazabilidad por proveedor. Solicite una demo.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://origenverde.co/">
+<!-- Versión en inglés: al publicar /en/, descomentar estas tres líneas (y poner las mismas en /en/index.html).
+<link rel="alternate" hreflang="es" href="https://origenverde.co/">
+<link rel="alternate" hreflang="en" href="https://origenverde.co/en/">
+<link rel="alternate" hreflang="x-default" href="https://origenverde.co/">
+-->
 <meta name="theme-color" content="#173F2E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Origen Verde">
@@ -24,6 +30,147 @@
 <meta name="twitter:image" content="https://origenverde.co/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Origen Verde: cumplimiento EUDR para exportadores de café, sobre una foto de montañas cafeteras">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath d='M50 4C26.8 4 8 22.4 8 45.5C8 75 50 116 50 116C50 116 92 75 92 45.5C92 22.4 73.2 4 50 4Z' fill='%23173F2E'/%3E%3Cg transform='rotate(-30 50 46)'%3E%3Cellipse cx='50' cy='46' rx='19' ry='25' fill='%235BAA6A'/%3E%3Cpath d='M50 22.5C41 35 59 57 50 69.5' fill='none' stroke='%23173F2E' stroke-width='4.6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://origenverde.co/#org",
+   "name": "Origen Verde",
+   "url": "https://origenverde.co/",
+   "email": "contacto@origenverde.co",
+   "image": "https://origenverde.co/img/og-image.jpg",
+   "description": "Plataforma de cumplimiento EUDR (Reglamento UE 2023/1115) para exportadores de café.",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "contacto@origenverde.co",
+    "availableLanguage": [
+     "es",
+     "en"
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://origenverde.co/#web",
+   "url": "https://origenverde.co/",
+   "name": "Origen Verde",
+   "inLanguage": "es",
+   "publisher": {
+    "@id": "https://origenverde.co/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://origenverde.co/#app",
+   "name": "Origen Verde",
+   "url": "https://app.origenverde.co",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Parcelas georreferenciadas, declaración de diligencia debida y trazabilidad por proveedor para cumplir el Reglamento (UE) 2023/1115 en la exportación de café.",
+   "image": "https://origenverde.co/img/og-image.jpg",
+   "publisher": {
+    "@id": "https://origenverde.co/#org"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Esencial",
+     "price": "49",
+     "priceCurrency": "USD",
+     "url": "https://origenverde.co/#planes",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "49",
+      "priceCurrency": "USD",
+      "unitText": "MONTH",
+      "referenceQuantity": {
+       "@type": "QuantitativeValue",
+       "value": 1,
+       "unitCode": "MON"
+      }
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Profesional",
+     "price": "119",
+     "priceCurrency": "USD",
+     "url": "https://origenverde.co/#planes",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "119",
+      "priceCurrency": "USD",
+      "unitText": "MONTH",
+      "referenceQuantity": {
+       "@type": "QuantitativeValue",
+       "value": 1,
+       "unitCode": "MON"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://origenverde.co/#faq",
+   "inLanguage": "es",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Origen Verde hace el análisis satelital de deforestación?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No de forma automática. La plataforma organiza la evidencia (coordenadas, polígonos, documentos) y deja constancia del resultado de su verificación. Usted puede exportar las parcelas en GeoJSON para analizarlas con la herramienta que prefiera."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Mis datos y los de mis proveedores quedan separados de otras empresas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Cada empresa solo ve sus propios proveedores, registros, parcelas y documentos. La separación se aplica en la base de datos y el acceso se entrega con códigos de invitación."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Mis proveedores necesitan instalar algo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Se usa desde el navegador, en computador o celular. Se registran con el código de su empresa y cargan su información."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo cargar muchas parcelas de una vez?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Hay una plantilla de Excel para parcelas con polígono y otra opción para registrar un solo punto con su área cuando la finca lo requiera."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo empiezo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Solicite una demo. Creamos el espacio de su empresa, le entregamos un código de administrador de un solo uso y usted invita a sus proveedores con el código de proveedores."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- Analítica (Plausible, sin cookies). Pegue en OV_PLAUSIBLE el archivo de su sitio, p. ej. 'pa-AbCdEf123'
+     (Plausible > Site settings > General > Site installation). Mientras esté vacío no se carga nada. -->
+<script>
+window.OV_PLAUSIBLE='';
+window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)};
+plausible.init=plausible.init||function(i){plausible.o=i||{}};
+if(window.OV_PLAUSIBLE){var _pa=document.createElement('script');_pa.async=true;_pa.src='https://plausible.io/js/'+window.OV_PLAUSIBLE+'.js';document.head.appendChild(_pa);plausible.init()}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -359,11 +506,11 @@ footer a{color:var(--cream)}
       <a href="#nosotros">Nosotros</a>
       <a href="#planes">Planes</a>
       <a href="#preguntas">Preguntas</a>
-      <a class="nav-login" href="https://app.origenverde.co">Ingresar a la plataforma</a>
+      <a class="nav-login" href="https://app.origenverde.co" data-evento="Ingresar" data-lugar="menu">Ingresar a la plataforma</a>
     </nav>
     <div class="actions">
-      <a class="login" href="https://app.origenverde.co">Ingresar</a>
-      <a class="btn btn-primary" href="#contacto">Solicitar demo</a>
+      <a class="login" href="https://app.origenverde.co" data-evento="Ingresar" data-lugar="cabecera">Ingresar</a>
+      <a class="btn btn-primary" href="#contacto" data-evento="Solicitar demo" data-lugar="cabecera">Solicitar demo</a>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
       <span class="bars" aria-hidden="true"></span>
@@ -381,7 +528,7 @@ footer a{color:var(--cream)}
       <h1 style="margin-top:16px">Demuestre el origen de <em>cada lote</em> que exporta.</h1>
       <p class="lead">Origen Verde reúne en un solo lugar las coordenadas de las parcelas, los documentos firmados y la declaración de diligencia debida que exige el Reglamento (UE) 2023/1115, con cada proveedor registrando su propia información.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#contacto">Solicitar una demo</a>
+        <a class="btn btn-primary" href="#contacto" data-evento="Solicitar demo" data-lugar="hero">Solicitar una demo</a>
         <a class="btn btn-ghost" href="#planes">Ver planes</a>
       </div>
       <div class="facts" aria-label="Datos de referencia">
@@ -679,7 +826,7 @@ footer a{color:var(--cream)}
           <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg><span>Panel de pendientes, aprobados y rechazados</span></li>
           <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg><span>Soporte por correo</span></li>
         </ul>
-        <a class="btn btn-ghost" href="#contacto">Solicitar Esencial</a>
+        <a class="btn btn-ghost" href="#contacto" data-evento="Solicitar demo" data-lugar="plan Esencial">Solicitar Esencial</a>
       </article>
 
       <article class="plan feat">
@@ -696,7 +843,7 @@ footer a{color:var(--cream)}
           <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg><span>Constancia de verificación y exportación GeoJSON</span></li>
           <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg><span>Puesta en marcha acompañada</span></li>
         </ul>
-        <a class="btn btn-primary" href="#contacto">Solicitar Profesional</a>
+        <a class="btn btn-primary" href="#contacto" data-evento="Solicitar demo" data-lugar="plan Profesional">Solicitar Profesional</a>
       </article>
 
       <article class="plan">
@@ -710,7 +857,7 @@ footer a{color:var(--cream)}
           <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg><span>Capacitación para su equipo y sus proveedores</span></li>
           <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg><span>Soporte directo</span></li>
         </ul>
-        <a class="btn btn-ghost" href="#contacto">Hablar con nosotros</a>
+        <a class="btn btn-ghost" href="#contacto" data-evento="Solicitar demo" data-lugar="plan Empresarial">Hablar con nosotros</a>
       </article>
     </div>
     <p class="note">Precios de referencia en dólares estadounidenses (USD), por empresa. El plan anual equivale a dos meses sin costo.</p>
@@ -759,8 +906,8 @@ footer a{color:var(--cream)}
       <p class="mail">contacto@origenverde.co</p>
     </div>
     <div class="cta">
-      <a class="btn btn-primary" href="mailto:contacto@origenverde.co?subject=Solicitud%20de%20demo%20Origen%20Verde">Solicitar una demo</a>
-      <a class="btn btn-ghost" href="https://app.origenverde.co">Ingresar a la plataforma</a>
+      <a class="btn btn-primary" href="mailto:contacto@origenverde.co?subject=Solicitud%20de%20demo%20Origen%20Verde" data-evento="Solicitar demo" data-lugar="contacto">Solicitar una demo</a>
+      <a class="btn btn-ghost" href="https://app.origenverde.co" data-evento="Ingresar" data-lugar="contacto">Ingresar a la plataforma</a>
     </div>
   </div>
 </section>
@@ -779,6 +926,13 @@ footer a{color:var(--cream)}
 </footer>
 
 <script>
+/* Analítica: cualquier elemento con data-evento envía ese evento a Plausible, con data-lugar como propiedad */
+document.addEventListener('click',function(e){
+  var el=e.target.closest&&e.target.closest('[data-evento]');
+  if(!el||!window.plausible) return;
+  var props={}; if(el.getAttribute('data-lugar')) props.lugar=el.getAttribute('data-lugar');
+  plausible(el.getAttribute('data-evento'),{props:props});
+});
 (function(){
   var top=document.querySelector('.top'), btn=top.querySelector('.menu-btn'), nav=document.getElementById('menu-principal');
   var mq=window.matchMedia('(max-width:860px)');
