@@ -4,13 +4,10 @@
   <url>
     <loc>https://origenverde.co/</loc>
     <lastmod>2026-12-10</lastmod>
-    <!-- Al publicar /en/, descomentar:
     <xhtml:link rel="alternate" hreflang="es" href="https://origenverde.co/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://origenverde.co/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://origenverde.co/"/>
-    -->
   </url>
-  <!-- Al publicar /en/, descomentar:
   <url>
     <loc>https://origenverde.co/en/</loc>
     <lastmod>2026-12-10</lastmod>
@@ -18,5 +15,4 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://origenverde.co/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://origenverde.co/"/>
   </url>
-  -->
 </urlset>

@@ -7,15 +7,15 @@
 <meta name="description" content="Software EUDR para exportadores de café: parcelas georreferenciadas, declaración de diligencia debida y trazabilidad por proveedor. Solicite una demo.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://origenverde.co/">
-<!-- Versión en inglés: al publicar /en/, descomentar estas tres líneas (y poner las mismas en /en/index.html).
+<!-- Versión en inglés (/en/): mantener estas líneas iguales en las dos páginas. -->
 <link rel="alternate" hreflang="es" href="https://origenverde.co/">
 <link rel="alternate" hreflang="en" href="https://origenverde.co/en/">
 <link rel="alternate" hreflang="x-default" href="https://origenverde.co/">
--->
 <meta name="theme-color" content="#173F2E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Origen Verde">
 <meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:url" content="https://origenverde.co/">
 <meta property="og:title" content="Origen Verde · Cumplimiento EUDR para exportadores de café">
 <meta property="og:description" content="Parcelas georreferenciadas, declaración de diligencia debida y trazabilidad por proveedor para cumplir el Reglamento (UE) 2023/1115.">
@@ -238,6 +238,13 @@ section[id]{scroll-margin-top:84px}
 .menu-btn[aria-expanded="true"] .bars::before{transform:translateY(7px) rotate(45deg);background:var(--forest)}
 .menu-btn[aria-expanded="true"] .bars::after{transform:translateY(-7px) rotate(-45deg);background:var(--forest)}
 .top nav .nav-login{display:none}
+.lang{display:inline-flex;align-items:center;gap:2px;font-family:var(--mono);font-size:13px}
+.lang>*{padding:6px 7px;border-radius:6px;text-decoration:none;color:var(--muted);line-height:1}
+.lang a:hover{color:var(--forest)}
+.lang [aria-current]{color:var(--forest);font-weight:500;background:rgba(23,63,46,.08)}
+.top nav .nav-lang{display:none}
+@media (max-width:860px){.top nav .nav-lang{display:flex}}
+@media (max-width:420px){.top .actions .lang{display:none}}
 @media (max-width:860px){
   .top .actions{margin-left:auto}
   .menu-btn{display:inline-flex}
@@ -535,8 +542,10 @@ footer a{color:var(--cream)}
       <a href="#planes">Planes</a>
       <a href="#preguntas">Preguntas</a>
       <a class="nav-login" href="https://app.origenverde.co" data-evento="Ingresar" data-lugar="menu">Ingresar a la plataforma</a>
+      <a class="nav-lang" href="en/" hreflang="en" lang="en" data-evento="Idioma" data-lugar="menu">English version</a>
     </nav>
     <div class="actions">
+      <div class="lang" role="group" aria-label="Idioma"><span aria-current="page">ES</span><a href="en/" hreflang="en" lang="en" aria-label="English" data-evento="Idioma" data-lugar="cabecera">EN</a></div>
       <a class="login" href="https://app.origenverde.co" data-evento="Ingresar" data-lugar="cabecera">Ingresar</a>
       <a class="btn btn-primary" href="#contacto" data-evento="Solicitar demo" data-lugar="cabecera">Solicitar demo</a>
     </div>
