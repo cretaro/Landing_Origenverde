@@ -239,6 +239,34 @@ details p{padding:0 0 22px;color:var(--muted);max-width:40em}
 .contact p{margin-top:14px;color:var(--muted-dark);max-width:32em}
 .contact .mail{font-family:var(--mono);font-size:15px;margin-top:16px;color:var(--cream)}
 .contact .cta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+.contact .alt{margin-top:28px;font-size:15px}
+.contact .alt a{color:var(--cream)}
+.contact .alt a:hover{color:var(--mint)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:rgba(246,244,238,.05);border:1px solid var(--line-dark);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.demo .f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.demo .f.full,.demo .foot,.demo .status{grid-column:1/-1}
+.demo label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-dark)}
+.demo label small{font-size:11px;text-transform:none;letter-spacing:0;opacity:.8}
+.demo input,.demo select,.demo textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:10px;border:1px solid var(--line-dark);background:rgba(246,244,238,.08);color:var(--cream);font:400 16px/1.4 var(--display);transition:border-color .2s,background .2s}
+.demo textarea{min-height:104px;resize:vertical}
+.demo select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238FD19E' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.demo select option{color:var(--ink);background:var(--paper)}
+.demo input::placeholder,.demo textarea::placeholder{color:rgba(185,204,191,.6)}
+.demo input:hover,.demo select:hover,.demo textarea:hover{border-color:rgba(246,244,238,.4)}
+.demo input:focus,.demo select:focus,.demo textarea:focus{outline:none;border-color:var(--mint);background:rgba(246,244,238,.12)}
+.demo .touched:invalid{border-color:#F2A38F}
+.demo .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.demo .foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:4px}
+.demo .foot p{margin:0;font-size:13px;max-width:26em}
+.demo button[disabled]{opacity:.6;cursor:progress}
+.demo .status{margin:0;font-size:15px;color:var(--cream)}
+.demo .status:empty{display:none}
+.demo .status.ok{color:var(--mint)}
+.demo .status.err{color:#F2A38F}
+.demo .status a{color:var(--cream)}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+@media (max-width:520px){.demo{grid-template-columns:1fr}}
 
 /* Pie */
 footer{background:var(--ink);color:var(--muted-dark);padding:36px 0;font-size:14px}
@@ -755,13 +783,50 @@ footer a{color:var(--cream)}
     <div>
       <p class="eyebrow">Hablemos</p>
       <h2 style="margin-top:12px">Ponga en orden el origen de su café antes de que se lo pidan.</h2>
-      <p>Escríbanos y le mostramos la plataforma con un ejemplo de su operación.</p>
-      <p class="mail">contacto@origenverde.co</p>
+      <p>Déjenos sus datos y le mostramos la plataforma con un ejemplo de su operación. Respondemos en un día hábil.</p>
+      <p class="alt">¿Prefiere el correo? Escríbanos a <a class="mail" href="mailto:contacto@origenverde.co?subject=Solicitud%20de%20demo%20Origen%20Verde">contacto@origenverde.co</a></p>
+      <p class="alt" style="margin-top:10px">¿Ya tiene cuenta? <a href="https://app.origenverde.co">Ingresar a la plataforma</a></p>
     </div>
-    <div class="cta">
-      <a class="btn btn-primary" href="mailto:contacto@origenverde.co?subject=Solicitud%20de%20demo%20Origen%20Verde">Solicitar una demo</a>
-      <a class="btn btn-ghost" href="https://app.origenverde.co">Ingresar a la plataforma</a>
-    </div>
+    <!-- Formulario de demo. Para recibir las solicitudes, cree un formulario en formspree.io
+         y reemplace TU_ID_FORMSPREE por su ID (ej. xyzabcde). Mientras tenga el texto de ejemplo,
+         el envío abre el correo del visitante con los datos ya escritos. -->
+    <form class="demo" id="demo-form" action="https://formspree.io/f/TU_ID_FORMSPREE" method="POST" novalidate>
+      <div class="f">
+        <label for="d-nombre">Nombre</label>
+        <input id="d-nombre" name="nombre" type="text" autocomplete="name" required>
+      </div>
+      <div class="f">
+        <label for="d-empresa">Empresa</label>
+        <input id="d-empresa" name="empresa" type="text" autocomplete="organization" required>
+      </div>
+      <div class="f">
+        <label for="d-correo">Correo</label>
+        <input id="d-correo" name="email" type="email" autocomplete="email" inputmode="email" required>
+      </div>
+      <div class="f">
+        <label for="d-volumen">Volumen de exportación</label>
+        <select id="d-volumen" name="volumen" required>
+          <option value="" disabled selected>Seleccione</option>
+          <option>Aún no exportamos</option>
+          <option>Menos de 10 contenedores al año</option>
+          <option>10 a 50 contenedores al año</option>
+          <option>51 a 200 contenedores al año</option>
+          <option>Más de 200 contenedores al año</option>
+        </select>
+      </div>
+      <div class="f full">
+        <label for="d-mensaje">Mensaje <small>(opcional)</small></label>
+        <textarea id="d-mensaje" name="mensaje" rows="3" placeholder="Cuántos proveedores tiene, a qué país de la UE exporta, qué le preocupa del EUDR…"></textarea>
+      </div>
+      <input type="hidden" name="plan" id="d-plan" value="">
+      <input type="hidden" name="_subject" value="Solicitud de demo Origen Verde">
+      <div class="hp" aria-hidden="true"><label for="d-web">No llenar</label><input id="d-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="foot">
+        <button class="btn btn-primary" type="submit">Solicitar una demo</button>
+        <p>Usamos sus datos solo para responder esta solicitud.</p>
+      </div>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -818,6 +883,51 @@ footer a{color:var(--cream)}
   }
   bm.addEventListener('click', function(){ setMode(false); });
   ba.addEventListener('click', function(){ setMode(true); });
+})();
+(function(){
+  /* Formulario de demo: envío por Formspree sin salir de la página; si aún no hay ID, abre el correo */
+  var form=document.getElementById('demo-form');
+  if(!form) return;
+  var status=form.querySelector('.status'), btn=form.querySelector('button[type=submit]'), plan=document.getElementById('d-plan');
+  var MAIL='contacto@origenverde.co';
+  document.querySelectorAll('.plan a[href="#contacto"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var h=a.closest('.plan').querySelector('h3');
+      plan.value=h?h.textContent.trim():'';
+      var m=document.getElementById('d-mensaje');
+      if(plan.value&&!m.value) m.value='Me interesa el plan '+plan.value+'.';
+    });
+  });
+  form.addEventListener('blur',function(e){if(e.target.matches('input,select,textarea'))e.target.classList.add('touched')},true);
+  function say(msg,cls){status.className='status'+(cls?' '+cls:'');status.innerHTML=msg}
+  function mailto(d){
+    var body=['Nombre: '+d.get('nombre'),'Empresa: '+d.get('empresa'),'Correo: '+d.get('email'),'Volumen de exportación: '+d.get('volumen')];
+    if(d.get('plan')) body.push('Plan: '+d.get('plan'));
+    if(d.get('mensaje')) body.push('','Mensaje:',d.get('mensaje'));
+    return 'mailto:'+MAIL+'?subject='+encodeURIComponent('Solicitud de demo Origen Verde')+'&body='+encodeURIComponent(body.join('\n'));
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){
+      [].forEach.call(form.elements,function(el){el.classList.add('touched')});
+      var bad=form.querySelector(':invalid'); bad&&bad.focus();
+      say('Revise los campos marcados: nombre, empresa, un correo válido y el volumen de exportación.','err');
+      return;
+    }
+    var data=new FormData(form);
+    if(data.get('_gotcha')) return;
+    if(/TU_ID_FORMSPREE/.test(form.action)||!window.fetch){
+      window.location.href=mailto(data);
+      say('Abrimos su correo con la solicitud lista para enviar. Si no se abrió, escríbanos a <a href="mailto:'+MAIL+'">'+MAIL+'</a>.','ok');
+      return;
+    }
+    btn.disabled=true; say('Enviando…');
+    fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}})
+      .then(function(r){if(!r.ok) throw r; form.reset(); [].forEach.call(form.elements,function(el){el.classList.remove('touched')});
+        say('¡Gracias! Recibimos su solicitud y le escribiremos en un día hábil.','ok')})
+      .catch(function(){say('No pudimos enviar el formulario. Escríbanos a <a href="'+mailto(data).replace(/"/g,'&quot;')+'">'+MAIL+'</a> y le respondemos pronto.','err')})
+      .then(function(){btn.disabled=false});
+  });
 })();
 (function(){
   var root=document.documentElement;
