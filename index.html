@@ -28,6 +28,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.08;text-w
 p{margin:0}
 a{color:inherit}
 img,svg{max-width:100%}
+picture{display:block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 var(--gutter)}
 section[id]{scroll-margin-top:84px}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
@@ -262,7 +263,7 @@ footer a{color:var(--cream)}
     </div>
     <figure class="map">
       <div class="photo">
-        <img src="img/finca-aerea.jpg" width="1024" height="768" alt="Vista aérea de una finca cafetera en ladera, con el cafetal rodeado de árboles y la casa en la parte superior">
+        <picture><source type="image/avif" srcset="img/finca-aerea-640.avif 640w, img/finca-aerea.avif 1024w" sizes="(max-width: 900px) 92vw, 540px"><source type="image/webp" srcset="img/finca-aerea-640.webp 640w, img/finca-aerea.webp 1024w" sizes="(max-width: 900px) 92vw, 540px"><img src="img/finca-aerea.jpg" srcset="img/finca-aerea-640.jpg 640w, img/finca-aerea.jpg 1024w" sizes="(max-width: 900px) 92vw, 540px" width="1024" height="768" fetchpriority="high" decoding="async" alt="Vista aérea de una finca cafetera en ladera, con el cafetal rodeado de árboles y la casa en la parte superior"></picture>
         <svg viewBox="0 0 1024 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <polygon points="190,430 300,340 440,300 590,320 720,400 790,500 760,600 640,660 470,690 310,650 215,560" fill="#5BAA6A" fill-opacity=".16" stroke="#F6F4EE" stroke-width="4" stroke-linejoin="round" stroke-dasharray="14 8"/>
           <g fill="#F6F4EE" stroke="#173F2E" stroke-width="3">
@@ -282,7 +283,7 @@ footer a{color:var(--cream)}
 <!-- PANORAMA -->
 <figure class="pano">
   <div class="frame">
-    <img src="img/paisaje.jpg" width="1536" height="903" alt="Montañas cafeteras con cafetales en ladera y una finca al fondo" loading="lazy">
+    <picture><source type="image/avif" srcset="img/paisaje-768.avif 768w, img/paisaje-1200.avif 1200w, img/paisaje.avif 1536w" sizes="(max-width: 1400px) 100vw, 1400px"><source type="image/webp" srcset="img/paisaje-768.webp 768w, img/paisaje-1200.webp 1200w, img/paisaje.webp 1536w" sizes="(max-width: 1400px) 100vw, 1400px"><img src="img/paisaje.jpg" srcset="img/paisaje-768.jpg 768w, img/paisaje-1200.jpg 1200w, img/paisaje.jpg 1536w" sizes="(max-width: 1400px) 100vw, 1400px" width="1536" height="903" loading="lazy" decoding="async" alt="Montañas cafeteras con cafetales en ladera y una finca al fondo"></picture>
     <figcaption>Cada lote empieza en una parcela. Origen Verde la deja registrada.</figcaption>
   </div>
 </figure>
@@ -415,9 +416,9 @@ footer a{color:var(--cream)}
       </div>
     </div>
     <div class="gallery">
-      <figure><img src="img/floracion.jpg" width="768" height="1024" alt="Flores blancas de cafeto entre las hojas" loading="lazy"><figcaption>Floración del cafeto</figcaption></figure>
-      <figure><img src="img/atardecer.jpg" width="768" height="1024" alt="Flor de cafeto al atardecer con el cielo anaranjado al fondo" loading="lazy"><figcaption>Luz de la tarde entre los cafetos</figcaption></figure>
-      <figure><img src="img/taza.jpg" width="1200" height="1600" alt="Una mano sostiene una taza de café frente a un bosque verde" loading="lazy"><figcaption>Del origen a la taza</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="img/floracion-400.avif 400w, img/floracion.avif 768w" sizes="(max-width: 560px) 72vw, (max-width: 1160px) 31vw, 370px"><source type="image/webp" srcset="img/floracion-400.webp 400w, img/floracion.webp 768w" sizes="(max-width: 560px) 72vw, (max-width: 1160px) 31vw, 370px"><img src="img/floracion.jpg" srcset="img/floracion-400.jpg 400w, img/floracion.jpg 768w" sizes="(max-width: 560px) 72vw, (max-width: 1160px) 31vw, 370px" width="768" height="1024" loading="lazy" decoding="async" alt="Flores blancas de cafeto entre las hojas"></picture><figcaption>Floración del cafeto</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="img/atardecer-400.avif 400w, img/atardecer.avif 768w" sizes="(max-width: 560px) 72vw, (max-width: 1160px) 31vw, 370px"><source type="image/webp" srcset="img/atardecer-400.webp 400w, img/atardecer.webp 768w" sizes="(max-width: 560px) 72vw, (max-width: 1160px) 31vw, 370px"><img src="img/atardecer.jpg" srcset="img/atardecer-400.jpg 400w, img/atardecer.jpg 768w" sizes="(max-width: 560px) 72vw, (max-width: 1160px) 31vw, 370px" width="768" height="1024" loading="lazy" decoding="async" alt="Flor de cafeto al atardecer con el cielo anaranjado al fondo"></picture><figcaption>Luz de la tarde entre los cafetos</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="img/taza-400.avif 400w, img/taza-768.avif 768w, img/taza.avif 1200w" sizes="(max-width: 560px) 72vw, (max-width: 1160px) 31vw, 370px"><source type="image/webp" srcset="img/taza-400.webp 400w, img/taza-768.webp 768w, img/taza.webp 1200w" sizes="(max-width: 560px) 72vw, (max-width: 1160px) 31vw, 370px"><img src="img/taza.jpg" srcset="img/taza-400.jpg 400w, img/taza-768.jpg 768w, img/taza.jpg 1200w" sizes="(max-width: 560px) 72vw, (max-width: 1160px) 31vw, 370px" width="1200" height="1600" loading="lazy" decoding="async" alt="Una mano sostiene una taza de café frente a un bosque verde"></picture><figcaption>Del origen a la taza</figcaption></figure>
     </div>
     <ul class="values" aria-label="Principios">
       <li>Trazabilidad verificable</li>
