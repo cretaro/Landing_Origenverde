@@ -163,13 +163,10 @@
  ]
 }
 </script>
-<!-- Analítica (Plausible, sin cookies). Pegue en OV_PLAUSIBLE el archivo de su sitio, p. ej. 'pa-AbCdEf123'
-     (Plausible > Site settings > General > Site installation). Mientras esté vacío no se carga nada. -->
+<!-- Analítica: todavía sin herramienta conectada. Todos los eventos pasan por ovTrack(nombre, propiedades);
+     al elegir la herramienta, solo hay que cargar su script aquí y reenviar los eventos dentro de ovTrack. -->
 <script>
-window.OV_PLAUSIBLE='';
-window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)};
-plausible.init=plausible.init||function(i){plausible.o=i||{}};
-if(window.OV_PLAUSIBLE){var _pa=document.createElement('script');_pa.async=true;_pa.src='https://plausible.io/js/'+window.OV_PLAUSIBLE+'.js';document.head.appendChild(_pa);plausible.init()}
+window.ovTrack=window.ovTrack||function(name,props){(ovTrack.q=ovTrack.q||[]).push([name,props||{}])};
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -991,12 +988,12 @@ footer a{color:var(--cream)}
 </footer>
 
 <script>
-/* Analítica: cualquier elemento con data-evento envía ese evento a Plausible, con data-lugar como propiedad */
+/* Analítica: cualquier elemento con data-evento envía ese evento a ovTrack, con data-lugar como propiedad */
 document.addEventListener('click',function(e){
   var el=e.target.closest&&e.target.closest('[data-evento]');
-  if(!el||!window.plausible) return;
+  if(!el||!window.ovTrack) return;
   var props={}; if(el.getAttribute('data-lugar')) props.lugar=el.getAttribute('data-lugar');
-  plausible(el.getAttribute('data-evento'),{props:props});
+  ovTrack(el.getAttribute('data-evento'),props);
 });
 (function(){
   var top=document.querySelector('.top'), btn=top.querySelector('.menu-btn'), nav=document.getElementById('menu-principal');
@@ -1070,7 +1067,7 @@ document.addEventListener('click',function(e){
     }
     var data=new FormData(form);
     if(data.get('_gotcha')) return;
-    function sent(via){window.plausible&&plausible('Demo enviada',{props:{via:via,volumen:data.get('volumen')||'',plan:data.get('plan')||'sin plan'}})}
+    function sent(via){window.ovTrack&&ovTrack('Demo enviada',{via:via,volumen:data.get('volumen')||'',plan:data.get('plan')||'sin plan'})}
     if(/TU_ID_FORMSPREE/.test(form.action)||!window.fetch){
       sent('correo');
       window.location.href=mailto(data);
