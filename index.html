@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 <style>
 /* Plan: página de una sola marca (cream + verdes del logotipo), tipografía Outfit, datos en mono.
    Idea de composición: la parcela georreferenciada (polígono, vértices, centroide) como imagen firma. */
@@ -208,6 +209,24 @@ footer .brand{font-size:20px}
 footer .wm span:first-child{color:var(--cream)}
 footer .wm span:last-child{color:var(--mint)}
 footer a{color:var(--cream)}
+/* Animaciones (solo con .motion: JS activo y sin prefers-reduced-motion) */
+.motion .hero .wrap>div:first-child>*{opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.motion .hero .wrap>div:first-child>:nth-child(2){animation-delay:.08s}
+.motion .hero .wrap>div:first-child>:nth-child(3){animation-delay:.16s}
+.motion .hero .wrap>div:first-child>:nth-child(4){animation-delay:.24s}
+.motion .hero .wrap>div:first-child>:nth-child(5){animation-delay:.32s}
+@keyframes rise{to{opacity:1;transform:none}}
+.motion .map .area{fill-opacity:0;stroke-opacity:0;transition:fill-opacity .8s ease}
+.motion .map .area.done{fill-opacity:.16;stroke-opacity:1}
+.motion .map .vtx circle{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.motion .map .vtx circle.on{transform:scale(1)}
+.motion .map .pin{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.motion .map .pin.drop{animation:drop .75s cubic-bezier(.3,.8,.4,1) forwards}
+@keyframes drop{0%{opacity:0;transform:translateY(-140px)}55%{opacity:1;transform:translateY(0) scale(1.08,.9)}75%{transform:translateY(-10px) scale(.97,1.03)}100%{opacity:1;transform:none}}
+.motion .map .chip{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.motion .map .chip.on{opacity:1;transform:none}
+.motion .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.motion .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -264,13 +283,14 @@ footer a{color:var(--cream)}
       <div class="photo">
         <img src="img/finca-aerea.jpg" width="1024" height="768" alt="Vista aérea de una finca cafetera en ladera, con el cafetal rodeado de árboles y la casa en la parte superior">
         <svg viewBox="0 0 1024 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <polygon points="190,430 300,340 440,300 590,320 720,400 790,500 760,600 640,660 470,690 310,650 215,560" fill="#5BAA6A" fill-opacity=".16" stroke="#F6F4EE" stroke-width="4" stroke-linejoin="round" stroke-dasharray="14 8"/>
-          <g fill="#F6F4EE" stroke="#173F2E" stroke-width="3">
+          <polygon class="area" points="190,430 300,340 440,300 590,320 720,400 790,500 760,600 640,660 470,690 310,650 215,560" fill="#5BAA6A" fill-opacity=".16" stroke="#F6F4EE" stroke-width="4" stroke-linejoin="round" stroke-dasharray="14 8"/>
+          <polyline class="trace" points="" fill="none" stroke="#F6F4EE" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14 8"/>
+          <g class="vtx" fill="#F6F4EE" stroke="#173F2E" stroke-width="3">
             <circle cx="190" cy="430" r="8"/><circle cx="300" cy="340" r="8"/><circle cx="440" cy="300" r="8"/><circle cx="590" cy="320" r="8"/>
             <circle cx="720" cy="400" r="8"/><circle cx="790" cy="500" r="8"/><circle cx="760" cy="600" r="8"/><circle cx="640" cy="660" r="8"/>
             <circle cx="470" cy="690" r="8"/><circle cx="310" cy="650" r="8"/><circle cx="215" cy="560" r="8"/>
           </g>
-          <use href="#pin" x="470" y="455" width="42" height="50" style="--pin:#F6F4EE"/>
+          <use class="pin" href="#pin" x="470" y="455" width="42" height="50" style="--pin:#F6F4EE"/>
         </svg>
         <span class="chip">P-01 · polígono · 11 vértices</span>
       </div>
@@ -572,6 +592,52 @@ footer a{color:var(--cream)}
   }
   bm.addEventListener('click', function(){ setMode(false); });
   ba.addEventListener('click', function(){ setMode(true); });
+})();
+(function(){
+  var root=document.documentElement;
+  if(!root.classList.contains('motion')) return;
+
+  /* Hero: el polígono se dibuja vértice a vértice y el pin cae al final */
+  var area=document.querySelector('.map .area'), trace=document.querySelector('.map .trace');
+  var dots=document.querySelectorAll('.map .vtx circle'), pin=document.querySelector('.map .pin'), chip=document.querySelector('.map .chip');
+  if(area&&trace&&window.requestAnimationFrame){
+    var pts=area.getAttribute('points').trim().split(/\s+/).map(function(p){return p.split(',').map(Number)});
+    pts.push(pts[0]);
+    var segs=[],total=0;
+    for(var i=1;i<pts.length;i++){var d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);segs.push(d);total+=d}
+    var dur=2200,start=null,lit=0;
+    function light(n){while(lit<=n&&lit<dots.length){dots[lit].classList.add('on');lit++}}
+    function finish(){
+      trace.setAttribute('points','');area.classList.add('done');light(dots.length);
+      setTimeout(function(){pin&&pin.classList.add('drop')},250);
+      setTimeout(function(){chip&&chip.classList.add('on')},800);
+    }
+    function frame(t){
+      if(start===null) start=t;
+      var k=Math.min((t-start)/dur,1), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, dist=e*total, out=[pts[0].join(',')], j=0;
+      light(0);
+      while(j<segs.length&&dist>=segs[j]){dist-=segs[j];j++;out.push(pts[j].join(','));light(j)}
+      if(j<segs.length){var f=dist/segs[j];out.push((pts[j][0]+(pts[j+1][0]-pts[j][0])*f)+','+(pts[j][1]+(pts[j+1][1]-pts[j][1])*f))}
+      trace.setAttribute('points',out.join(' '));
+      if(k<1) requestAnimationFrame(frame); else finish();
+    }
+    setTimeout(function(){requestAnimationFrame(frame)},350);
+  }
+
+  /* Secciones: aparecen suavemente al entrar en pantalla */
+  if(!('IntersectionObserver' in window)) return;
+  var groups=['.pano .frame','.sec-head','.rule .item','.steps li','.flist li','.role','.mv .grid>div','.gallery figure','.values','.toggle','.plan','.note','.faq .wrap>div:first-child','details','.contact .wrap>*'];
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  groups.forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el,i){
+      if(el.closest('.hero')) return;
+      var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;
+      el.style.setProperty('--i',Math.min(sib,5));
+      el.classList.add('reveal');io.observe(el);
+    });
+  });
 })();
 </script>
 </body>
