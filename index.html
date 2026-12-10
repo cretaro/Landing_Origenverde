@@ -208,6 +208,75 @@ footer .brand{font-size:20px}
 footer .wm span:first-child{color:var(--cream)}
 footer .wm span:last-child{color:var(--mint)}
 footer a{color:var(--cream)}
+/* Visuales: íconos en mosaico, dato destacado, maquetas de la app (ilustrativas) */
+.ico{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:rgba(143,209,158,.28);flex:none}
+.ico svg{width:30px;height:30px;stroke:var(--green);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dark .ico{background:rgba(143,209,158,.14)}
+.dark .ico svg{stroke:var(--mint)}
+.rule .ico{margin-bottom:16px}
+.cutoff{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,44px) clamp(22px,4vw,48px);margin-bottom:clamp(32px,4vw,48px);background:var(--forest);color:var(--cream);border-radius:22px;position:relative;overflow:hidden}
+.rule .cutoff-date{color:var(--cream);font-size:clamp(52px,8vw,108px);font-weight:600;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cutoff-date .sl{color:var(--leaf);font-weight:400;margin:0 .02em}
+.cutoff .eyebrow{color:var(--mint)}
+.rule .cutoff .txt{margin-top:10px;font-size:clamp(17px,1.7vw,20px);color:var(--cream);max-width:30em}
+.tl{margin-top:22px;width:100%;max-width:440px;height:auto;display:block}
+.tl text{font-family:var(--mono);font-size:12px;fill:var(--muted-dark)}
+@media (max-width:820px){.cutoff{grid-template-columns:1fr}}
+
+.steps .shot{margin-bottom:22px}
+.shot{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:16px;height:168px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:13px;box-shadow:0 10px 28px -18px rgba(23,63,46,.45)}
+.shot .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.shot .field{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border:1.5px solid var(--leaf);border-radius:10px;padding:9px 12px;font-family:var(--mono);font-size:14px;color:var(--forest)}
+.shot .field i{width:2px;height:16px;background:var(--green);display:inline-block;margin-left:2px;font-style:normal}
+.shot .go{align-self:stretch;text-align:center;background:var(--forest);color:var(--cream);border-radius:999px;padding:9px;font-weight:500}
+.shot.map{padding:0;overflow:hidden;position:relative;background:#DDE9D6}
+.shot.map svg{width:100%;height:100%;display:block}
+.shot.map .coord{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:11px;background:var(--paper);color:var(--forest);padding:5px 9px;border-radius:999px}
+.shot .rowx{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.shot .rowx b{display:block;font-weight:500;color:var(--ink);font-size:14px}
+.shot .rowx span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.shot .acts{display:flex;gap:8px}
+.shot .acts span{flex:1;text-align:center;border-radius:999px;padding:8px;font-weight:500}
+.shot .ok{background:var(--green);color:#fff}
+.shot .no{border:1px solid var(--line);color:var(--muted);background:var(--paper)}
+
+.mock{margin:0 0 clamp(36px,5vw,56px);background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(23,63,46,.5)}
+.mock .bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:#EDEAE1;border-bottom:1px solid var(--line)}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:rgba(19,32,26,.18)}
+.mock .url{margin-left:12px;font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--paper);padding:4px 14px;border-radius:999px}
+.mock .body{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;padding:clamp(14px,2.4vw,24px)}
+.mock .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:14px}
+.mock .tabs span{padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.mock .tabs span.on{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.mock .tabs b{font-family:var(--mono);font-weight:500;margin-left:6px}
+.mock table{width:100%;border-collapse:collapse;font-size:14px}
+.mock th{text-align:left;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 8px 8px 0;border-bottom:1px solid var(--line)}
+.mock td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.mock td.m{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:999px}
+.pill.p{background:#FBEFD5;color:#7A5410}
+.pill.a{background:rgba(143,209,158,.4);color:var(--forest)}
+.pill.r{background:#F6DEDA;color:#8A2F22}
+.mock .side{display:flex;flex-direction:column;gap:12px}
+.mock .mini{position:relative;border-radius:12px;overflow:hidden;background:#DDE9D6;aspect-ratio:4/3}
+.mock .mini svg{width:100%;height:100%;display:block}
+.mock .mini .chip{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:11px;background:var(--paper);color:var(--forest);padding:5px 9px;border-radius:999px}
+.mock .btns{display:flex;gap:8px;flex-wrap:wrap}
+.mock .btns span{flex:1;text-align:center;font-size:13px;font-weight:500;padding:9px 10px;border-radius:999px;white-space:nowrap}
+.mock .btns .d{background:var(--forest);color:var(--cream)}
+.mock .btns .g{border:1px solid var(--forest);color:var(--forest)}
+.mock-note{margin:-28px 0 clamp(28px,4vw,44px);font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media (max-width:860px){.mock .body{grid-template-columns:1fr}.mock .hide-s{display:none}}
+.flist li{grid-template-columns:52px 1fr}
+.flist li>svg{box-sizing:border-box;width:52px;height:52px;padding:11px;border-radius:14px;background:rgba(143,209,158,.28)}
+
+.sep-top{display:grid;grid-template-columns:1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(32px,4vw,52px)}
+.sep-top .sec-head{margin-bottom:0}
+.iso{width:100%;height:auto;display:block}
+.iso text{font-family:var(--mono);font-size:13px;fill:var(--muted-dark)}
+.iso .t{font-family:var(--display);font-size:16px;font-weight:600;fill:var(--cream)}
+.role .ico{margin-bottom:14px}
+@media (max-width:860px){.sep-top{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -290,18 +359,34 @@ footer a{color:var(--cream)}
 <!-- REGLAMENTO -->
 <section class="rule" aria-label="Qué exige el EUDR">
   <div class="wrap">
+    <div class="cutoff">
+      <p class="cutoff-date" aria-label="31 de diciembre de 2020"><span>31</span><span class="sl">/</span><span>12</span><span class="sl">/</span><span>2020</span></p>
+      <div>
+        <p class="eyebrow">Fecha de corte del EUDR</p>
+        <p class="txt">El café que entre a la Unión Europea no puede venir de tierras deforestadas después de este día. Origen Verde guarda la parcela y la constancia que lo demuestran.</p>
+        <svg class="tl" viewBox="0 0 340 56" aria-hidden="true">
+          <line x1="6" y1="18" x2="334" y2="18" stroke="#B9CCBF" stroke-opacity=".45" stroke-width="2"/>
+          <line x1="110" y1="18" x2="332" y2="18" stroke="#8FD19E" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="18" r="8" fill="#F6F4EE" stroke="#5BAA6A" stroke-width="4"/>
+          <text x="6" y="48">antes</text><text x="110" y="48" text-anchor="middle" style="fill:#F6F4EE">corte</text><text x="334" y="48" text-anchor="end">sin deforestación</text>
+        </svg>
+      </div>
+    </div>
     <div class="grid">
       <div class="item">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 12l8-6 12 3 1 13-10 5-10-5z"/><circle cx="6" cy="12" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="26" cy="9" r="1.8"/><circle cx="27" cy="22" r="1.8"/><circle cx="17" cy="27" r="1.8"/><circle cx="7" cy="22" r="1.8"/></svg></span>
         <p class="eyebrow">Exigencia 01</p>
         <h3>Ubicación de cada parcela</h3>
         <p>Los productos cubiertos deben poder rastrearse hasta el terreno donde se produjeron, con sus coordenadas. Un punto para parcelas pequeñas y un polígono para las mayores de 4 hectáreas.</p>
       </div>
       <div class="item">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M14 28v-7M14 21c-5 0-8-3-8-7 0-3 2-5 4-6 1-3 3-5 6-5s5 3 5 6"/><circle cx="22" cy="21" r="6"/><path d="M19.5 21l1.8 1.8 3.4-3.6"/></svg></span>
         <p class="eyebrow">Exigencia 02</p>
         <h3>Libre de deforestación</h3>
         <p>El café no debe provenir de tierras deforestadas después del 31 de diciembre de 2020, y debe haberse producido conforme a la ley del país de origen.</p>
       </div>
       <div class="item">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 4h12l6 6v18H7z"/><path d="M19 4v6h6M11 14h10M11 18h7"/><circle cx="19" cy="23.5" r="3"/></svg></span>
         <p class="eyebrow">Exigencia 03</p>
         <h3>Declaración de diligencia debida</h3>
         <p>Antes de colocar el producto en el mercado europeo, el operador presenta una declaración que respalda lo anterior con información verificable.</p>
@@ -320,14 +405,34 @@ footer a{color:var(--cream)}
     </div>
     <ol class="steps">
       <li>
+        <div class="shot" aria-hidden="true">
+          <span class="lbl">Código de su empresa</span>
+          <span class="field">OV-7K2Q<i></i></span>
+          <span class="go">Entrar</span>
+        </div>
         <h3>El proveedor se registra</h3>
         <p>Entra con un código de su empresa y declara su finca, el lote y la cantidad. No instala nada: funciona en el navegador, también en el celular.</p>
       </li>
       <li>
+        <div class="shot map" aria-hidden="true">
+          <svg viewBox="0 0 300 168" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 40C60 30 90 70 160 55S260 20 300 35" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6"/>
+            <path d="M0 130C70 120 120 150 200 128S280 110 300 118" fill="none" stroke="#C8DCC0" stroke-width="10"/>
+            <polygon points="70,62 132,48 196,70 208,112 152,134 82,124" fill="#5BAA6A" fill-opacity=".3" stroke="#173F2E" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 5"/>
+            <g fill="#fff" stroke="#173F2E" stroke-width="2"><circle cx="70" cy="62" r="5"/><circle cx="132" cy="48" r="5"/><circle cx="196" cy="70" r="5"/><circle cx="208" cy="112" r="5"/><circle cx="152" cy="134" r="5"/><circle cx="82" cy="124" r="5"/></g>
+            <use href="#pin" x="127" y="72" width="24" height="29"/>
+          </svg>
+          <span class="coord">4.5712, -75.6789 · 3,2 ha</span>
+        </div>
         <h3>Ubica sus parcelas</h3>
         <p>Dibuja el polígono en el mapa, escribe las coordenadas, carga una plantilla de Excel con muchas parcelas, o registra un centroide con su área.</p>
       </li>
       <li>
+        <div class="shot" aria-hidden="true">
+          <span class="lbl">Pendiente de revisión</span>
+          <div class="rowx"><b>Finca La Esperanza</b><span>Lote 12 · 2 parcelas · 1.800 kg</span></div>
+          <div class="acts"><span class="ok">Aprobar</span><span class="no">Rechazar</span></div>
+        </div>
         <h3>El exportador revisa</h3>
         <p>Aprueba, rechaza con un motivo o corrige. Adjunta el documento firmado, anota la verificación de deforestación e imprime la declaración.</p>
       </li>
@@ -342,6 +447,39 @@ footer a{color:var(--cream)}
       <p class="eyebrow">La solución</p>
       <h2>Lo necesario para documentar el origen, sin hojas de cálculo sueltas.</h2>
     </div>
+    <div class="mock" role="img" aria-label="Maqueta ilustrativa del panel de Origen Verde: registros por estado, mapa de parcelas y botones para la declaración y GeoJSON">
+      <div class="bar"><i></i><i></i><i></i><span class="url">app.origenverde.co</span></div>
+      <div class="body">
+        <div>
+          <div class="tabs"><span class="on">Pendientes<b>4</b></span><span>Aprobados<b>18</b></span><span>Rechazados<b>2</b></span></div>
+          <table>
+            <thead><tr><th>Proveedor</th><th>Lote</th><th class="hide-s">Parcelas</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>Finca La Esperanza</td><td class="m">L-12</td><td class="m hide-s">2 · 3,2 ha</td><td><span class="pill p">Pendiente</span></td></tr>
+              <tr><td>Finca El Mirador</td><td class="m">L-09</td><td class="m hide-s">1 · 0,8 ha</td><td><span class="pill a">Aprobado</span></td></tr>
+              <tr><td>Finca Buenavista</td><td class="m">L-07</td><td class="m hide-s">4 · 6,5 ha</td><td><span class="pill a">Aprobado</span></td></tr>
+              <tr><td>Finca La Cristalina</td><td class="m">L-06</td><td class="m hide-s">3 · 4,9 ha</td><td><span class="pill p">Pendiente</span></td></tr>
+              <tr><td>Finca San José</td><td class="m">L-05</td><td class="m hide-s">1 · 1,1 ha</td><td><span class="pill r">Rechazado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="side">
+          <div class="mini">
+            <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">
+              <path d="M0 70C80 50 130 110 210 90S300 50 320 60" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="7"/>
+              <path d="M30 240C60 190 110 180 150 150S230 120 320 150" fill="none" stroke="#C8DCC0" stroke-width="12"/>
+              <polygon points="40,110 100,92 130,130 92,168 46,154" fill="#5BAA6A" fill-opacity=".35" stroke="#173F2E" stroke-width="2.2" stroke-linejoin="round"/>
+              <polygon points="160,52 236,40 268,92 214,124 168,102" fill="#5BAA6A" fill-opacity=".35" stroke="#173F2E" stroke-width="2.2" stroke-linejoin="round"/>
+              <polygon points="190,160 256,150 280,206 216,222" fill="#8FD19E" fill-opacity=".45" stroke="#2E7D4A" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+              <circle cx="120" cy="214" r="6" fill="#fff" stroke="#173F2E" stroke-width="2.5"/>
+            </svg>
+            <span class="chip">3 polígonos · 1 centroide</span>
+          </div>
+          <div class="btns"><span class="d">Declaración PDF</span><span class="g">Exportar GeoJSON</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="mock-note">Maqueta ilustrativa. Los nombres y cifras son de ejemplo.</p>
     <ul class="flist">
       <li>
         <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 31s9-8.2 9-15.5A9 9 0 0 0 9 15.5C9 22.8 18 31 18 31z"/><circle cx="18" cy="15.5" r="3.2"/></svg>
@@ -374,23 +512,46 @@ footer a{color:var(--cream)}
 <!-- SEPARACIÓN POR EMPRESA -->
 <section class="dark sep" id="seguridad">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Sus datos son suyos</p>
-      <h2>Cada empresa ve únicamente lo suyo.</h2>
-      <p>La separación entre empresas se aplica en la propia base de datos, no solo en la pantalla. El acceso se entrega con códigos de invitación.</p>
+    <div class="sep-top">
+      <div class="sec-head">
+        <p class="eyebrow">Sus datos son suyos</p>
+        <h2>Cada empresa ve únicamente lo suyo.</h2>
+        <p>La separación entre empresas se aplica en la propia base de datos, no solo en la pantalla. El acceso se entrega con códigos de invitación.</p>
+      </div>
+      <svg class="iso" viewBox="0 0 460 260" role="img" aria-label="Esquema: la empresa A y la empresa B tienen cada una su equipo y sus proveedores, separadas por un muro en la base de datos">
+        <rect x="6" y="20" width="190" height="220" rx="18" fill="#F6F4EE" fill-opacity=".06" stroke="#8FD19E" stroke-width="1.5"/>
+        <rect x="264" y="20" width="190" height="220" rx="18" fill="#F6F4EE" fill-opacity=".06" stroke="#B9CCBF" stroke-opacity=".5" stroke-width="1.5"/>
+        <text class="t" x="101" y="56" text-anchor="middle">Empresa A</text>
+        <text class="t" x="359" y="56" text-anchor="middle">Empresa B</text>
+        <g stroke="#8FD19E" stroke-width="1.5" fill="none"><path d="M101 98L50 170M101 98L101 170M101 98L152 170"/></g>
+        <g stroke="#B9CCBF" stroke-opacity=".6" stroke-width="1.5" fill="none"><path d="M359 98L308 170M359 98L359 170M359 98L410 170"/></g>
+        <circle cx="101" cy="90" r="16" fill="#8FD19E"/><circle cx="359" cy="90" r="16" fill="#B9CCBF"/>
+        <g fill="#173F2E"><circle cx="50" cy="178" r="11" fill="#5BAA6A"/><circle cx="101" cy="178" r="11" fill="#5BAA6A"/><circle cx="152" cy="178" r="11" fill="#5BAA6A"/></g>
+        <g><circle cx="308" cy="178" r="11" fill="#B9CCBF" fill-opacity=".7"/><circle cx="359" cy="178" r="11" fill="#B9CCBF" fill-opacity=".7"/><circle cx="410" cy="178" r="11" fill="#B9CCBF" fill-opacity=".7"/></g>
+        <text x="101" y="222" text-anchor="middle">equipo + proveedores</text>
+        <text x="359" y="222" text-anchor="middle">equipo + proveedores</text>
+        <line x1="230" y1="10" x2="230" y2="250" stroke="#F6F4EE" stroke-width="2" stroke-dasharray="6 6"/>
+        <circle cx="230" cy="130" r="24" fill="#F6F4EE"/>
+        <path d="M223 128v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#173F2E" stroke-width="3"/>
+        <rect x="219" y="127" width="22" height="17" rx="4" fill="#173F2E"/>
+        <circle cx="230" cy="134.5" r="2.5" fill="#8FD19E"/>
+      </svg>
     </div>
     <div class="roles">
       <div class="role">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3l10 4v7c0 7-4.5 12-10 15C10.5 26 6 21 6 14V7z"/><circle cx="16" cy="13" r="3.5"/><path d="M10.5 22c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5"/></svg></span>
         <p class="tag">Administrador</p>
         <h3>Su equipo</h3>
         <p>Ve y gestiona los proveedores y registros de su empresa: aprueba, rechaza, adjunta documentos y entrega el código de registro a sus proveedores.</p>
       </div>
       <div class="role">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 27h24M7 27V15l9-7 9 7v12"/><path d="M13 27v-7h6v7"/></svg></span>
         <p class="tag">Proveedor</p>
         <h3>Cada finca</h3>
         <p>Registra su información y consulta solo lo que cargó. No ve a otros proveedores ni a otras empresas.</p>
       </div>
       <div class="role">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="14" rx="3"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/><path d="M13.5 18.5l5 5M18.5 18.5l-5 5"/></svg></span>
         <p class="tag">Otras empresas</p>
         <h3>Sin acceso</h3>
         <p>Los registros, parcelas y documentos de una empresa no se pueden leer ni modificar desde la cuenta de otra.</p>
