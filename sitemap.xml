@@ -15,4 +15,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://origenverde.co/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://origenverde.co/"/>
   </url>
+  <url>
+    <loc>https://origenverde.co/blog/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://origenverde.co/blog/que-es-la-eudr-cafe/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://origenverde.co/blog/georreferenciar-finca-cafe-eudr/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://origenverde.co/blog/declaracion-diligencia-debida-eudr/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
 </urlset>
