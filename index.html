@@ -980,10 +980,8 @@ footer a{color:var(--cream)}
       <p class="alt">¿Prefiere el correo? Escríbanos a <a class="mail" href="mailto:contacto@origenverde.co?subject=Solicitud%20de%20demo%20Origen%20Verde" data-evento="Solicitar demo" data-lugar="contacto correo">contacto@origenverde.co</a></p>
       <p class="alt" style="margin-top:10px">¿Ya tiene cuenta? <a href="https://app.origenverde.co" data-evento="Ingresar" data-lugar="contacto">Ingresar a la plataforma</a></p>
     </div>
-    <!-- Formulario de demo. Para recibir las solicitudes, cree un formulario en formspree.io
-         y reemplace TU_ID_FORMSPREE por su ID (ej. xyzabcde). Mientras tenga el texto de ejemplo,
-         el envío abre el correo del visitante con los datos ya escritos. -->
-    <form class="demo" id="demo-form" action="https://formspree.io/f/TU_ID_FORMSPREE" method="POST" novalidate>
+    <!-- Formulario de demo: envía a Formspree (formulario myejdean). Si fetch falla, ofrece el correo como respaldo. -->
+    <form class="demo" id="demo-form" action="https://formspree.io/f/myejdean" method="POST" novalidate>
       <div class="f">
         <label for="d-nombre">Nombre</label>
         <input id="d-nombre" name="nombre" type="text" autocomplete="name" required>
